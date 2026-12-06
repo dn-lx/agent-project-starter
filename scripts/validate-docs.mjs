@@ -49,7 +49,8 @@ export function findLegacyBranchTerms(content, integration, production) {
   const findings = new Set()
 
   const codeSpans = [...content.matchAll(/`([^`]+)`/g)].map(match => match[1])
-  for (const span of codeSpans) {
+  for (const codeSpan of codeSpans) {
+    const span = codeSpan.replace(/\b(?:npm run|next|netlify) dev\b/g, '')
     for (const branch of knownBranchNames) {
       if (configured.has(branch)) continue
       if (new RegExp(`(^|[^A-Za-z0-9_.-])${branch}([^A-Za-z0-9_.-]|$)`).test(span)) findings.add(branch)
@@ -134,7 +135,7 @@ export async function validateDocs(root = process.cwd(), { strictProject = false
 
   for (const path of [
     '.github/workflows/agent-stack-validation.yml',
-    '.github/workflows/guard-prod-production.yml',
+    '.github/workflows/guard-main-production.yml',
     '.github/workflows/security.yml',
     '.github/workflows/version-validation.yml',
   ]) {

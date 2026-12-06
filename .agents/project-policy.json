@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branches": {
-    "integration": "dev",
-    "production": "prod",
+    "integration": "develop",
+    "production": "main",
     "work_prefixes": ["feature/", "fix/", "chore/"]
   },
   "release": {

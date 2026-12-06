@@ -5,8 +5,8 @@
   "repository": "owner/repository",
   "ownerTeam": "owner-or-team",
   "branches": {
-    "integration": "dev",
-    "production": "prod"
+    "integration": "develop",
+    "production": "main"
   },
   "architecture": {
     "frontend": "Not applicable",

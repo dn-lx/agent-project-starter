@@ -1,5 +1,10 @@
 # Current Handoff
 
+## Branch contract
+
+Use develop for integration and main for production. References to the previous branch names below describe earlier work.
+
+
 **Last updated:** 2026-10-07
 
 This file is the compact recovery record for unfinished work. GitHub/source/tests remain authoritative when they disagree with this handoff.
@@ -8,7 +13,7 @@ This file is the compact recovery record for unfinished work. GitHub/source/test
 {
   "task_id": null,
   "repository": null,
-  "base": "dev",
+  "base": "develop",
   "branch": null,
   "pr": null,
   "status": "idle",

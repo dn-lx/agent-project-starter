@@ -19,10 +19,10 @@ test('CLI stack documents optional Claude tools and non-duplication rule', async
   assert.match(doc, /Do\s*(?:\*\*)?not(?:\*\*)?\s+add Aider, Goose, Qwen Code, Kiro/i)
 })
 
-test('review contract uses dev to prod repository invariants', async () => {
+test('review contract uses develop to main repository invariants', async () => {
   const review = await readFile('REVIEW.md', 'utf8')
   assert.match(review, /correctness/i)
   assert.match(review, /deterministic check results/i)
-  assert.match(review, /dev/i)
-  assert.match(review, /prod/i)
+  assert.match(review, /develop/i)
+  assert.match(review, /main/i)
 })

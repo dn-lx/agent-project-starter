@@ -5,7 +5,7 @@ import { extractTaskState, validateTaskState, START, END } from '../scripts/task
 const active = {
   task_id: 'REQ-123',
   repository: 'owner/repo',
-  base: 'dev',
+  base: 'develop',
   branch: 'feature/example',
   pr: 42,
   status: 'implementing',
@@ -17,7 +17,7 @@ const active = {
 const idle = {
   task_id: null,
   repository: null,
-  base: 'dev',
+  base: 'develop',
   branch: null,
   pr: null,
   status: 'idle',
@@ -37,21 +37,21 @@ test('rejects duplicate task state blocks', () => {
 })
 
 test('requires PR for implementation and validates branch binding', () => {
-  const errors = validateTaskState({ ...active, pr: null, branch: 'dev' })
+  const errors = validateTaskState({ ...active, pr: null, branch: 'develop' })
   assert.ok(errors.some(error => error.includes('pr must be a positive integer')))
   assert.ok(errors.includes('working branch must differ from base'))
 })
 
 test('accepts an idle template state', () => {
-  assert.deepEqual(validateTaskState(idle, 'dev'), [])
+  assert.deepEqual(validateTaskState(idle, 'develop'), [])
 })
 
 test('rejects active task state bound to a stale integration branch', () => {
-  const errors = validateTaskState({ ...active, base: 'develop' }, 'dev')
-  assert.ok(errors.includes('base must match integration branch: dev'))
+  const errors = validateTaskState({ ...active, base: 'dev' }, 'develop')
+  assert.ok(errors.includes('base must match integration branch: develop'))
 })
 
 test('rejects idle task state bound to a stale integration branch', () => {
-  const errors = validateTaskState({ ...idle, base: 'develop' }, 'dev')
-  assert.ok(errors.includes('base must match integration branch: dev'))
+  const errors = validateTaskState({ ...idle, base: 'dev' }, 'develop')
+  assert.ok(errors.includes('base must match integration branch: develop'))
 })

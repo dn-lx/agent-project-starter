@@ -1,4 +1,4 @@
-import { readFile, access } from 'node:fs/promises'
+import { readFile, access, readdir } from 'node:fs/promises'
 
 const required = [
   '.agents/project-policy.json',
@@ -14,7 +14,7 @@ const required = [
   '.github/PULL_REQUEST_TEMPLATE.md',
   '.github/dependabot.yml',
   '.github/workflows/agent-stack-validation.yml',
-  '.github/workflows/guard-prod-production.yml',
+  '.github/workflows/guard-main-production.yml',
   '.github/workflows/version-validation.yml',
   'docs/PROJECT-MEMORY.md',
   'docs/INDEX.md',
@@ -147,11 +147,8 @@ for (const phrase of [
   if (!agents.includes(phrase)) throw new Error(`AGENTS.md is missing required reference: ${phrase}`)
 }
 
-try {
-  await access('.github/pull_request_template.md')
+if ((await readdir('.github')).includes('pull_request_template.md')) {
   throw new Error('Duplicate PR template found: keep only .github/PULL_REQUEST_TEMPLATE.md')
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error
 }
 
 const { checkTaskState } = await import('./task-state.mjs')

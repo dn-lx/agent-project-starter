@@ -26,8 +26,8 @@ User → active coordinator (one of: preferred / backup)
      → deterministic build/tests/browser checks
      → independent review when risk justifies it
      → repair verified findings + reverify final SHA
-     → merge feature/fix/chore PR into dev
-     → human approval before dev → prod
+     → merge feature/fix/chore PR into develop
+     → human approval before develop → main
 ```
 
 The backup reads the same GitHub evidence when taking over; it must not duplicate an unfinished implementation or simultaneously coordinate the same task. Project source, tested SHA and PR history are more authoritative than old transcripts or a speculative handoff note.
@@ -82,7 +82,7 @@ A free CLI/agent framework is not the same as free inference or free hosting. Ad
 - On 2026-11-12, official GitHub documentation lists **$12/month included Actions compute**, **120 Codespaces core-hours/month**, and **15 GB-month Codespaces storage** for personal GitHub Free. These numbers are time-sensitive and are not limits guaranteed for every account/context.
 - Keep credentials, subscription tokens, personal/private docs and account-specific billing details **outside this public starter repository**.
 - Reuse `AGENTS.md`, `.agents/project-policy.json`, `docs/PROJECT-MEMORY.md`, `docs/CURRENT-HANDOFF.md`, issues and PRs rather than creating competing truth stores.
-- Observe this starter's real branch contract: `feature/fix/chore → dev → prod`; production requires human approval. Consuming projects may adopt equivalent integration/production branch names only after an explicit documented migration.
+- Observe this starter's real branch contract: `feature/fix/chore → develop → main`; production requires human approval. Consuming projects may adopt equivalent integration/production branch names only after an explicit documented migration.
 - Keep an iPad/browser-first path using native cloud agents where supported. Antigravity desktop or local agent CLIs must not be assumed to run from an iPad without an eligible remote execution environment.
 
 ## Phased adoption
@@ -123,4 +123,4 @@ A free CLI/agent framework is not the same as free inference or free hosting. Ad
 - OpenCode provider auth: https://opencode.ai/docs/providers/
 - Qwen Code: https://github.com/QwenLM/qwen-code
 
-**Operating principle:** one human goal, one active coordinator, GitHub as durable task state, the smallest reliable capable agent/model, risk-appropriate independent verification, dev-first delivery, and no unapproved incremental spend.
+**Operating principle:** one human goal, one active coordinator, GitHub as durable task state, the smallest reliable capable agent/model, risk-appropriate independent verification, develop-first delivery, and no unapproved incremental spend.

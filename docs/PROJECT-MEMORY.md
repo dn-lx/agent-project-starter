@@ -49,9 +49,9 @@ Branches are code-promotion lanes, not proof of runtime/data isolation.
 | --- | --- | --- | --- |
 | Local | working branch | TODO | TODO |
 | Preview/staging | TODO / Not used | TODO | TODO |
-| Production | `prod` / adapted production branch | TODO | TODO |
+| Production | `main` / adapted production branch | TODO | TODO |
 
-- **Code promotion path:** `dev → prod` unless adapted in `.agents/project-policy.json`.
+- **Code promotion path:** `develop → main` unless adapted in `.agents/project-policy.json`.
 - **Feature-flag/config environments:** TODO / Not used.
 
 ## Verification contracts

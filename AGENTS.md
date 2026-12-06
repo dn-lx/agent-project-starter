@@ -21,18 +21,18 @@ For claims about **current implementation**, source/tests/runtime evidence overr
 
 ## Branch and release rules
 
-- `dev` is the development integration branch.
-- Ordinary work starts from current `dev` on a focused `feature/*`, `fix/*` or `chore/*` branch.
-- Feature/fix/chore branches merge into `dev`, never directly into `prod`.
-- `prod` is production/release.
-- Only this repository's `dev` branch may merge into `prod`, through the release workflow and explicit production approval.
-- Never push directly to `prod`, force-push it, or bypass Git history with an ad-hoc production deployment.
+- `develop` is the development integration branch.
+- Ordinary work starts from current `develop` on a focused `feature/*`, `fix/*` or `chore/*` branch.
+- Feature/fix/chore branches merge into `develop`, never directly into `main`.
+- `main` is production/release.
+- Only this repository's `develop` branch may merge into `main`, through the release workflow and explicit production approval.
+- Never push directly to `main`, force-push it, or bypass Git history with an ad-hoc production deployment.
 
 Read `.agents/skills/release-workflow/SKILL.md` before creating/merging a production PR or changing production deployment policy.
 
 ## Branch cleanup and versioning
 
-Read `docs/BRANCH-LIFECYCLE.md` and `docs/VERSIONING.md` for lifecycle work. Only `prod` and `dev` are permanent. Verify completed temporary branches are deleted after merge; preserve active/unmerged work. Every material change must identify version impact and update CHANGELOG.md when user-visible. Release preparation updates VERSION and dated notes; publish immutable tags only after approved dev → prod release. All host adapters inherit these rules.
+Read `docs/BRANCH-LIFECYCLE.md` and `docs/VERSIONING.md` for lifecycle work. Only `main` and `develop` are permanent. Verify completed temporary branches are deleted after merge; preserve active/unmerged work. Every material change must identify version impact and update CHANGELOG.md when user-visible. Release preparation updates VERSION and dated notes; publish immutable tags only after approved develop → main release. All host adapters inherit these rules.
 
 ## Engineering principles
 
