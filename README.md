@@ -16,7 +16,7 @@ The goal is simple: a new coding agent should be able to enter a project, unders
 - Optional local-agent portability guidance for Claude Code, Codex CLI, Gemini CLI and OpenCode; none are required by the core template.
 - Planner → Executor → Independent Reviewer orchestration.
 - Quality-first model routing guidance.
-- A strict `feature/fix/chore → dev → prod` release path.
+- A strict `feature/fix/chore → develop → main` release path.
 - Generic security and dependency-update automation, with project-specific CI added during bootstrap.
 - A bootstrap checklist for adapting the starter to a real project.
 - Runtime operations/recovery guidance for deployed revision verification, health/smoke checks, migrations, rollback and backup/restore.
@@ -25,13 +25,13 @@ The goal is simple: a new coding agent should be able to enter a project, unders
 
 ## Start a new project
 
-1. Create a repository from this template. The default branch is `prod`; create `dev` as the integration branch.
+1. Create a repository from this template. The default branch is `main`; create `develop` as the integration branch.
 2. Copy `bootstrap.config.example.json` to a local config file, fill the project identity, architecture, commands and capabilities, then run `node scripts/bootstrap-project.mjs --config <your-config.json>`.
 3. Run `node scripts/sync-claude-skills.mjs --write` to generate the project's Claude skill adapter.
 4. Replace the starter README and example items in `docs/REQUIREMENTS.md`; complete `docs/PROJECT-BOOTSTRAP-CHECKLIST.md`, including project CI, branch protection, runtime targets and connector verification.
 5. Run `node scripts/validate-docs.mjs --strict-project`, `node scripts/validate-agent-stack.mjs` and the project's own checks before the first release.
 
-The bootstrap script deliberately supports the template's `dev → prod` branch contract. Other branch names require the full repository migration in `docs/BRANCH-LIFECYCLE.md`, including workflow triggers, guards, protections and documentation. Keep credentials outside Git.
+The bootstrap script deliberately supports the template's `develop → main` branch contract. Other branch names require the full repository migration in `docs/BRANCH-LIFECYCLE.md`, including workflow triggers, guards, protections and documentation. Keep credentials outside Git.
 
 ## Agent startup order
 
@@ -73,15 +73,15 @@ An agent must verify that a capability is actually connected in its current host
 ```text
 feature/*  fix/*  chore/*
           ↓
-        dev
+        develop
           ↓
   checks + review
           ↓
-dev → prod PR
+develop → main PR
           ↓
  production approval
           ↓
-         prod
+         main
 ```
 
 Production merging remains a human-controlled decision.
@@ -91,14 +91,14 @@ Production merging remains a human-controlled decision.
 The starter itself should follow the same workflow after this initial bootstrap:
 
 ```text
-feature/fix/chore → dev → prod
+feature/fix/chore → develop → main
 ```
 
 Keep the starter generic. Project-specific business rules belong in the generated project's Project Memory and project skill, not here.
 
 ## Versioning and branch lifecycle
 
-The starter now carries a planned version in `VERSION` and release notes in `CHANGELOG.md`. Read [Versioning](docs/VERSIONING.md) and [Branch lifecycle](docs/BRANCH-LIFECYCLE.md). Only prod/dev are permanent; merged temporary branches are cleaned automatically by GitHub after merge. Protect permanent branches and require CI checks when configuring a new repository.
+The starter now carries a planned version in `VERSION` and release notes in `CHANGELOG.md`. Read [Versioning](docs/VERSIONING.md) and [Branch lifecycle](docs/BRANCH-LIFECYCLE.md). Only main/develop are permanent; merged temporary branches are cleaned automatically by GitHub after merge. Protect permanent branches and require CI checks when configuring a new repository.
 
 ## Design stack
 

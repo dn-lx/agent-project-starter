@@ -49,7 +49,7 @@ independent review when required
   ↓
 repair confirmed findings + reverify if the SHA changes
   ↓
-merge PR into dev
+merge PR into develop
   ↓
 human release approval when releasing
   ↓

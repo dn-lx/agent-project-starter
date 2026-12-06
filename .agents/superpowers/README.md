@@ -13,7 +13,7 @@ Choose at most one primary superpower for a task. Load additional skills only wh
 | Repair a failing build/CI loop | `fix-until-green` |
 | Stabilize/recover degraded production | `recover-production` |
 | Perform broad evidence-based verification | `full-qa` |
-| Prepare/promote dev to production | `ship-release` |
+| Prepare/promote develop to production | `ship-release` |
 | Audit project health and agent readiness | `project-doctor` |
 
 Skills remain atomic capabilities. Superpowers sequence them around an outcome.

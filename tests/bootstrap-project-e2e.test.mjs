@@ -15,7 +15,7 @@ const config = {
   primaryUsers: 'Test users',
   repository: 'dn-lx/disposable-bootstrap-project',
   ownerTeam: 'dn-lx',
-  branches: { integration: 'dev', production: 'prod' },
+  branches: { integration: 'develop', production: 'main' },
   architecture: {
     frontend: 'React Native / Expo',
     backend: 'Supabase Edge Functions',
@@ -80,11 +80,11 @@ test('full starter copy bootstraps and passes strict validation', async () => {
 
   const stackOutput = run(projectRoot, ['scripts/validate-agent-stack.mjs'])
   assert.match(stackOutput, /Core agent stack valid:/)
-  assert.match(stackOutput, /branch policy dev → prod/)
+  assert.match(stackOutput, /branch policy develop → main/)
 
   const policy = JSON.parse(await readFile(join(projectRoot, '.agents/project-policy.json'), 'utf8'))
-  assert.equal(policy.branches.integration, 'dev')
-  assert.equal(policy.branches.production, 'prod')
+  assert.equal(policy.branches.integration, 'develop')
+  assert.equal(policy.branches.production, 'main')
 
   const memory = await readFile(join(projectRoot, 'docs/PROJECT-MEMORY.md'), 'utf8')
   assert.match(memory, /Disposable Bootstrap Project/)
